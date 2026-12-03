@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jtlshopplugin>
+    <Name>MGD Infobanner</Name>
+    <Description>Info-Banner mit Text und Knopf: automatisch im Shop (z. B. über dem Footer) oder als OPC-Portlet. Meldet sich höchstens einmal am Tag bei theme.michael-gahn.de (Plugin, Version, Shopsystem, Domain, zufällige ID). Abschaltbar im Tab Übersicht.</Description>
+    <Author>Michael Gahn DESIGN</Author>
+    <URL>https://theme.michael-gahn.de</URL>
+    <PluginID>MGD_Infobanner</PluginID>
+    <XMLVersion>100</XMLVersion>
+    <MinShopVersion>5.8.0</MinShopVersion>
+    <CreateDate>2026-12-03</CreateDate>
+    <Version>1.0.0</Version>
+    <Install>
+        <FlushTags>CACHING_GROUP_TEMPLATE,CACHING_GROUP_PLUGIN</FlushTags>
+        <Adminmenu>
+            <Customlink sort="1">
+                <Name>Banner</Name>
+            </Customlink>
+            <Customlink sort="2">
+                <Name>Übersicht</Name>
+            </Customlink>
+            <Customlink sort="3">
+                <Name>Updates</Name>
+            </Customlink>
+            <Customlink sort="4">
+                <Name>Weitere Plugins</Name>
+            </Customlink>
+        </Adminmenu>
+        <Portlets>
+            <Portlet>
+                <Title>MGD Infobanner</Title>
+                <Class>MGDInfobanner</Class>
+                <Group>MGD Tools</Group>
+                <Active>1</Active>
+            </Portlet>
+        </Portlets>
+        <CSS>
+            <file>
+                <name>infobanner.css</name>
+                <priority>5</priority>
+            </file>
+        </CSS>
+        <JS>
+            <file>
+                <name>infobanner.js</name>
+                <priority>5</priority>
+                <position>body</position>
+            </file>
+        </JS>
+    </Install>
+</jtlshopplugin>

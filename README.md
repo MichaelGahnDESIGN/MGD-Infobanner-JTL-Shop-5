@@ -1,0 +1,80 @@
+# MGD Infobanner für JTL-Shop 5
+
+Ein Plugin von Michael Gahn DESIGN. Du brauchst JTL-Shop ab Version 5.8.
+
+## Was ist das?
+
+Eine **farbige Hinweis-Zeile** für deinen Shop: ein fetter Anfang, ein Text und auf Wunsch ein Knopf.
+
+Beispiel: **Neues System:** Da können noch Fehler passieren. Ist dir etwas aufgefallen, sag uns kurz Bescheid. `[Support]`
+
+![So sieht das Banner aus](docs/vorschau.png)
+
+Du kannst einstellen:
+
+- Text und fetten Anfang
+- Knopf: Beschriftung und Link (ohne Beschriftung gibt es keinen Knopf)
+- Hintergrundfarbe (auch als Verlauf), Schriftfarbe und Knopf-Farben, oder eine fertige Farbvorlage
+- Anordnung: mittig, links, Text links und Knopf rechts, oder untereinander
+- ob Besucher das Banner schließen dürfen
+
+## Installieren
+
+1. Lade die Datei `MGD_Infobanner-1.0.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-JTL-Shop-5/releases
+2. Öffne im JTL-Backend **Plugins → Pluginverwaltung**.
+3. Lade die ZIP-Datei im Bereich **Upload** hoch.
+4. Klicke beim Plugin auf **Installieren**. Fertig.
+
+## Weg 1: Banner auf allen Seiten
+
+1. Öffne **Plugins → MGD Infobanner**, Tab **Banner**.
+2. Das Beispiel ist schon ausgefüllt. Ändere Text und Link.
+3. Setze den Haken bei **Banner anzeigen**.
+4. Wähle den Platz, zum Beispiel **Direkt über dem Footer**.
+5. Klicke auf **Speichern** und sieh dir den Shop an.
+
+Du kannst bis zu 10 Banner anlegen.
+
+Sitzt das Banner an der falschen Stelle (eigenes Template)? Unten auf der Seite kannst du eintragen, vor welches Element es soll.
+
+## Weg 2: Banner an einer bestimmten Stelle (OnPage Composer)
+
+1. Öffne die gewünschte Seite im **OnPage Composer**.
+2. Links findest du die Gruppe **MGD Tools** mit dem Portlet **MGD Infobanner**.
+3. Zieh das Portlet auf die Seite.
+4. Wähle ein gespeichertes Banner aus oder gib im Fenster eigene Texte und Farben ein.
+5. Speichere und veröffentliche die Seite.
+
+## Welche Links sind erlaubt?
+
+| Das schreibst du | Beispiel |
+|---|---|
+| ganze Adresse | `https://www.dein-shop.de/kontakt` |
+| Seite im eigenen Shop | `/kontakt` |
+| E-Mail | `mailto:info@dein-shop.de` |
+| Telefon | `tel:+49123456789` |
+
+Alles andere wird aus Sicherheitsgründen nicht übernommen. Dann erscheint kein Knopf.
+
+## Gut zu wissen
+
+- Die Texte gelten für alle Sprachen deines Shops. Für Texte je Sprache nimm den OnPage Composer.
+- Nach dem Speichern leert das Plugin den Shop-Zwischenspeicher für seine Seiten. Siehst du noch den alten Stand, leere den Cache im Backend und lade die Seite neu.
+
+## Aktualisieren
+
+1. Öffne beim Plugin den Tab **Updates** und suche nach Updates.
+2. Gibt es eine neue Version, wird die ZIP-Datei geprüft und bereitgestellt.
+3. Spiel sie in der Pluginverwaltung ein. Es gibt keine stillen Updates.
+
+## Datenschutz
+
+Das Plugin meldet sich einmal bei theme.michael-gahn.de an und danach höchstens einmal am Tag.
+Gesendet werden nur: Plugin-Name, Version, Shopsystem, die Domain deines Shops und eine zufällige Installations-ID.
+Du kannst das jederzeit abschalten (Schalter „Installation melden“ im Tab Übersicht). Das Plugin funktioniert dann genauso weiter.
+
+Schließt ein Besucher ein Banner, merkt sich das nur sein eigener Browser. Es wird kein Cookie gesetzt und nichts gesendet.
+
+## Änderungen
+
+Alle Änderungen stehen in [CHANGELOG.md](CHANGELOG.md). Mehr zur Update-Seite: [docs/HANDBUCH.md](docs/HANDBUCH.md).

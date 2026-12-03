@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "platform": "jtl-shop",
+  "channel": "github",
+  "externalCatalog": true,
+  "runtime": "MGD_Infobanner",
+  "packageRoot": "MGD_Infobanner",
+  "icon": "MGD_Infobanner/assets/mgd-plugin-icon.svg",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md",
+  "documentation": "docs/HANDBUCH.md"
+}
