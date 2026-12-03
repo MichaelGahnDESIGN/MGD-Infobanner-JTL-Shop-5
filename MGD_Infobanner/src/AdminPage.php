@@ -6,7 +6,7 @@ namespace Plugin\MGD_Infobanner\src;
 
 use JTL\Helpers\Form;
 use Plugin\MGD_Infobanner\Core\AdminForm;
-use Plugin\MGD_Infobanner\Kit\Ui\Look;
+use Plugin\MGD_Infobanner\Kit\Platform\Jtl\Dashboard;
 
 /**
  * Backend Tab "Banner"
@@ -47,9 +47,8 @@ final class AdminPage
             . '<input type="hidden" name="kPlugin" value="' . $this->pluginId . '">'
             . '<input type="hidden" name="kPluginAdminMenu" value="' . $menuID . '">';
 
-        return Look::inline($this->asset('frontend/css/infobanner.css') . $this->asset('assets/infobanner-admin.css'))
-            . '<div class="mgd-ui"><header class="mgd-ui-head"><div><h2>Infobanner</h2><p>Hinweis-Zeilen mit Text und Knopf, überall im Shop.</p></div>'
-            . '<div class="mgd-ui-head__actions">' . Look::modeSwitch() . '</div></header>' . $notice
+        // gleicher Seiten-Kopf wie die anderen Kit Tabs
+        return Dashboard::frame('Infobanner', 'Hier stellst du MGD Infobanner ein.', '<style>' . $this->asset('frontend/css/infobanner.css') . $this->asset('assets/infobanner-admin.css') . '</style>' . $notice
             . AdminForm::render(
                 $data['banners'],
                 '',
@@ -59,7 +58,7 @@ final class AdminPage
                 null,
                 $open
             )
-            . '</div><script>' . str_replace('</', '<\/', $this->asset('assets/infobanner-admin.js')) . '</script>';
+            . '<script>' . str_replace('</', '<\/', $this->asset('assets/infobanner-admin.js')) . '</script>');
     }
 
     private function asset(string $file): string

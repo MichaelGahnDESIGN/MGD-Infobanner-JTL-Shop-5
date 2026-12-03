@@ -20,7 +20,7 @@ Du kannst einstellen:
 
 ## Installieren
 
-1. Lade die Datei `MGD_Infobanner-1.1.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-JTL-Shop-5/releases
+1. Lade die Datei `MGD_Infobanner-1.3.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-JTL-Shop-5/releases
 2. Öffne im JTL-Backend **Plugins → Pluginverwaltung**.
 3. Lade die ZIP-Datei im Bereich **Upload** hoch.
 4. Klicke beim Plugin auf **Installieren**. Fertig.
@@ -90,6 +90,16 @@ Alles andere wird aus Sicherheitsgründen nicht übernommen. Dann erscheint kein
 
 - Die Texte gelten für alle Sprachen deines Shops. Für Texte je Sprache nimm den OnPage Composer.
 - Nach dem Speichern leert das Plugin den Shop-Zwischenspeicher für seine Seiten. Siehst du noch den alten Stand, leere den Cache im Backend und lade die Seite neu.
+
+## Lizenz: kostenlos
+
+MGD Infobanner kostet nichts. Du findest im Backend beim Plugin MGD Infobanner im Tab **Übersicht** eine **Free-Lizenz**:
+
+1. Dort stehen deine Domain und deine Installations-ID.
+2. Den **Free-Schlüssel** siehst du erst nach einem Klick auf **Anzeigen** oder **Kopieren**.
+3. Steht da „Noch kein Schlüssel“? Dann schalte **Installation melden** ein. Der Schlüssel kommt bei der ersten Meldung.
+
+Du brauchst den Schlüssel nur, wenn wir dir bei einer Frage helfen sollen. Gib ihn nicht öffentlich weiter.
 
 ## Aktualisieren
 
