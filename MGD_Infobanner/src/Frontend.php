@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Plugin\MGD_Infobanner\src;
 
 use JTL\Shop;
+use Plugin\MGD_Infobanner\Core\Config;
 use Plugin\MGD_Infobanner\Core\Placement;
 
 /**
@@ -35,12 +36,7 @@ final class Frontend
             }
             $this->done = true;
             $data = $this->store->load();
-            $type = Shop::getPageType();
-            $parts = Placement::collect(
-                $data['banners'],
-                $type === \PAGE_STARTSEITE,
-                in_array($type, [\PAGE_WARENKORB, \PAGE_BESTELLVORGANG, \PAGE_BESTELLABSCHLUSS], true)
-            );
+            $parts = Placement::collect($data['banners'], $this->page());
             $body = $doc->find('body');
             if (isset($parts['top'])) {
                 $body->prepend($parts['top']);
@@ -60,6 +56,25 @@ final class Frontend
             // Banner darf nie den Shop kaputt machen
             Shop::Container()->getLogService()->warning('MGD Infobanner: ' . $e->getMessage());
         }
+    }
+
+    /** was ist das für eine Seite @return array{types:list<string>,path:string} */
+    private function page(): array
+    {
+        $type = Shop::getPageType();
+        $map = [
+            'home' => [\PAGE_STARTSEITE],
+            'product' => [\PAGE_ARTIKEL],
+            'category' => [\PAGE_ARTIKELLISTE],
+            'content' => [\PAGE_EIGENE],
+            'account' => [\PAGE_MEINKONTO, \PAGE_LOGIN, \PAGE_REGISTRIERUNG, \PAGE_BESTELLSTATUS, \PAGE_WUNSCHLISTE],
+            'checkout' => [\PAGE_WARENKORB, \PAGE_BESTELLVORGANG, \PAGE_BESTELLABSCHLUSS],
+        ];
+
+        return [
+            'types' => array_keys(array_filter($map, static fn (array $list): bool => in_array($type, $list, true))),
+            'path' => Config::relativePath((string) ($_SERVER['REQUEST_URI'] ?? '/'), (string) parse_url(Shop::getURL(), PHP_URL_PATH)),
+        ];
     }
 
     /** @param list<string> $selectors */

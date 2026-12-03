@@ -8,7 +8,7 @@
     <XMLVersion>100</XMLVersion>
     <MinShopVersion>5.8.0</MinShopVersion>
     <CreateDate>2026-12-03</CreateDate>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Install>
         <FlushTags>CACHING_GROUP_TEMPLATE,CACHING_GROUP_PLUGIN</FlushTags>
         <Adminmenu>

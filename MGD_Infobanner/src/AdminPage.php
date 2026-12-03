@@ -20,14 +20,19 @@ final class AdminPage
     public function render(int $menuID): string
     {
         $notice = '';
+        $open = '';
         // nur unser Formular, mit Token Prüfung
         if (($_POST['mgd_infobanner'] ?? '') === (string) $this->pluginId) {
             if (!Form::validateToken()) {
                 $notice = '<p class="mgd-ui-wait" role="alert">Nicht gespeichert: Die Sitzung ist abgelaufen. Bitte lade die Seite neu.</p>';
+            } elseif (!AdminForm::complete($_POST)) {
+                $notice = '<p class="mgd-ui-wait" role="alert">Nicht gespeichert: Der Server hat nicht alle Felder bekommen (PHP-Einstellung max_input_vars). Deine Banner sind unverändert.</p>';
             } else {
                 $post = $_POST;
+                $banners = AdminForm::fromPost($post);
+                $open = AdminForm::openId($post, $banners);
                 $this->store->save([
-                    'banners' => AdminForm::fromPost($post),
+                    'banners' => $banners,
                     'sel_header' => $post['sel_header'] ?? '',
                     'sel_footer' => $post['sel_footer'] ?? '',
                 ]);
@@ -50,7 +55,9 @@ final class AdminPage
                 '',
                 $hidden,
                 static fn (string $id): string => 'Selbst platzieren: Im OnPage Composer das Portlet <strong>MGD Infobanner</strong> (Gruppe „MGD Tools“) auf die Seite ziehen und dort dieses Banner auswählen.',
-                AdminForm::selectorCard($data['sel_header'], $data['sel_footer'])
+                AdminForm::selectorCard($data['sel_header'], $data['sel_footer']),
+                null,
+                $open
             )
             . '</div><script>' . str_replace('</', '<\/', $this->asset('assets/infobanner-admin.js')) . '</script>';
     }
