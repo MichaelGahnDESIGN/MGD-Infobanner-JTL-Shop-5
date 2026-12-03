@@ -40,6 +40,8 @@ class MGDInfobanner extends Portlet
             'button_url' => ['label' => 'Knopf-Link (https://…, /seite, mailto: oder tel:)', 'default' => $example['button_url'], 'width' => 50],
             'button_new_tab' => ['type' => InputType::CHECKBOX, 'label' => 'Link in neuem Tab öffnen', 'width' => 50],
             'closable' => ['type' => InputType::CHECKBOX, 'label' => 'Besucher dürfen schließen', 'width' => 50],
+            'start' => ['label' => 'Zeigen ab (leer = sofort), z. B. 05.12.2026 10:00', 'default' => '', 'width' => 50],
+            'end' => ['label' => 'Zeigen bis (leer = dauerhaft), z. B. 31.12.2026', 'default' => '', 'width' => 50],
             'layout' => ['type' => InputType::SELECT, 'label' => 'Anordnung', 'options' => AdminForm::LABELS['layout'], 'default' => 'center', 'width' => 50],
             'preset' => ['type' => InputType::SELECT, 'label' => 'Farbvorlage', 'options' => $presets, 'default' => '', 'width' => 50],
             'gradient' => ['type' => InputType::SELECT, 'label' => 'Verlauf', 'options' => AdminForm::LABELS['gradient'], 'default' => 'middle'],
@@ -74,7 +76,15 @@ class MGDInfobanner extends Portlet
         if ($id !== '') {
             $stored = (new Store($this->db))->find($id);
 
-            return $stored !== null && $stored['active'] ? Renderer::render($stored) : '';
+            if ($stored === null || !$stored['active']) {
+                return '';
+            }
+            // im Editor immer zeigen, auch wenn zeitlich noch nicht dran
+            if (!$final) {
+                $stored['start'] = $stored['end'] = '';
+            }
+
+            return Renderer::render($stored);
         }
         $data = [];
         foreach (array_keys(Config::defaults()) as $key) {
@@ -90,6 +100,14 @@ class MGDInfobanner extends Portlet
         }
         if (!$final) {
             $data['closable'] = false;
+            $data['start'] = $data['end'] = '';
+        } else {
+            // Datum vertippt > nix zeigen statt für immer
+            foreach (['start', 'end'] as $key) {
+                if (trim((string) ($data[$key] ?? '')) !== '' && Config::date($data[$key]) === '') {
+                    return '';
+                }
+            }
         }
 
         return Renderer::render($data);

@@ -20,7 +20,7 @@ Du kannst einstellen:
 
 ## Installieren
 
-1. Lade die Datei `MGD_Infobanner-1.0.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-JTL-Shop-5/releases
+1. Lade die Datei `MGD_Infobanner-1.1.0.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-JTL-Shop-5/releases
 2. Öffne im JTL-Backend **Plugins → Pluginverwaltung**.
 3. Lade die ZIP-Datei im Bereich **Upload** hoch.
 4. Klicke beim Plugin auf **Installieren**. Fertig.
@@ -44,6 +44,19 @@ Sitzt das Banner an der falschen Stelle (eigenes Template)? Unten auf der Seite 
 3. Zieh das Portlet auf die Seite.
 4. Wähle ein gespeichertes Banner aus oder gib im Fenster eigene Texte und Farben ein.
 5. Speichere und veröffentliche die Seite.
+
+## Zeitraum: dauerhaft oder von bis
+
+Du kannst mehrere Banner anlegen. Jedes hat seinen eigenen Zeitraum.
+
+- **Beide Felder leer:** Das Banner bleibt dauerhaft.
+- **Nur „ab“:** Es erscheint ab diesem Zeitpunkt.
+- **Nur „bis“:** Es verschwindet nach diesem Zeitpunkt.
+- Im Tab **Banner** gibt es je Banner die Felder **Zeigen ab** und **Zeigen bis**.
+- Im OnPage Composer schreibst du das Datum in die gleichnamigen Felder, zum Beispiel `05.12.2026 10:00`.
+- Die Uhrzeit ist die deines Shops.
+
+Nutzt dein Shop einen Zwischenspeicher, der Seiten länger als einen Tag aufhebt, leere ihn, wenn ein neues Banner pünktlich erscheinen soll.
 
 ## Welche Links sind erlaubt?
 

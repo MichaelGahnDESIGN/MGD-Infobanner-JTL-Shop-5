@@ -10,6 +10,6 @@ final class Config
     public const PRODUCT = 'mgd-infobanner';
     public const PLUGIN_ID = 'MGD_Infobanner';
     public const NAME = 'MGD Infobanner';
-    public const CATALOG_SLUG = 'mgd-infobanner';
+    public const CATALOG_SLUG = 'plugin-infobanner-jtl';
     public const REPO = 'MGD-Infobanner-JTL-Shop-5';
 }
