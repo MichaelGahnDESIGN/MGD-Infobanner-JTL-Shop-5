@@ -1,5 +1,9 @@
 # Änderungen
 
+## [1.3.1] - 2026-12-12
+
+- Baukasten 1.23.0, Aufräumarbeiten. Bei JTL-Shop ändert sich nur die Baukasten-Nummer.
+
 ## [1.3.0] - 2026-12-03
 
 - Neuer Baukasten 1.22: Lizenzkarte mit Free-Schlüssel, einheitlicher Seitenkopf, Farben Schwarz/Weiß/Rot.
