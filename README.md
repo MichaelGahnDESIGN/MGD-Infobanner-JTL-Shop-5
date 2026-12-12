@@ -91,6 +91,18 @@ Alles andere wird aus Sicherheitsgründen nicht übernommen. Dann erscheint kein
 - Die Texte gelten für alle Sprachen deines Shops. Für Texte je Sprache nimm den OnPage Composer.
 - Nach dem Speichern leert das Plugin den Shop-Zwischenspeicher für seine Seiten. Siehst du noch den alten Stand, leere den Cache im Backend und lade die Seite neu.
 
+<!-- MGD-USAGE-SUPPORT:START -->
+> [!CAUTION]
+> **Nutzung auf eigene Gefahr**
+>
+> Die Nutzung dieses Projekts erfolgt auf eigene Verantwortung. Prüfe Funktionen, Anleitungen und Ergebnisse für deinen konkreten Einsatzzweck und sichere betroffene Daten vor Änderungen. Tests und Beispiele können nicht alle Systemumgebungen und Anwendungsfälle abdecken.
+
+> [!TIP]
+> **Support durch Michael Gahn DESIGN**
+>
+> Unterstützung bei Einrichtung, individuellen Anpassungen und Fehleranalyse erhältst du bei [Michael Gahn DESIGN](https://michael-gahn.de/kontakt/) oder per E-Mail an [Anfrage@Michael-Gahn.de](mailto:Anfrage@Michael-Gahn.de). Der Support kann kostenpflichtig sein; Umfang und Kosten werden vorab abgestimmt.
+<!-- MGD-USAGE-SUPPORT:END -->
+
 ## Lizenz: kostenlos
 
 MGD Infobanner kostet nichts. Du findest im Backend beim Plugin MGD Infobanner im Tab **Übersicht** eine **Free-Lizenz**:
