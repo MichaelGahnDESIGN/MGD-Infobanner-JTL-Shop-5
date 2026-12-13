@@ -20,7 +20,7 @@ Du kannst einstellen:
 
 ## Installieren
 
-1. Lade die Datei `MGD_Infobanner-1.3.1.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-JTL-Shop-5/releases
+1. Lade die Datei `MGD_Infobanner-1.3.2.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-JTL-Shop-5/releases
 2. Öffne im JTL-Backend **Plugins → Pluginverwaltung**.
 3. Lade die ZIP-Datei im Bereich **Upload** hoch.
 4. Klicke beim Plugin auf **Installieren**. Fertig.
