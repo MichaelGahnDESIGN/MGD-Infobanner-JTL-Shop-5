@@ -18,9 +18,15 @@ Du kannst einstellen:
 - Anordnung: mittig, links, Text links und Knopf rechts, oder untereinander
 - ob Besucher das Banner schließen dürfen
 
+## Neu in 1.3.4: Banner sichern
+
+1. Öffne im Plugin den Reiter **Konfiguration**.
+2. Auf **Exportieren** klicken. Du bekommst eine Datei.
+3. Zum Zurückholen die Datei wählen und auf **Datei prüfen** klicken. Du siehst zuerst, was sich ändern würde, und klickst dann auf **Auswahl übernehmen**.
+
 ## Installieren
 
-1. Lade die Datei `MGD_Infobanner-1.3.3.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-JTL-Shop-5/releases
+1. Lade die Datei `MGD_Infobanner-1.3.4.zip` herunter: https://github.com/MichaelGahnDESIGN/MGD-Infobanner-JTL-Shop-5/releases
 2. Öffne im JTL-Backend **Plugins → Pluginverwaltung**.
 3. Lade die ZIP-Datei im Bereich **Upload** hoch.
 4. Klicke beim Plugin auf **Installieren**. Fertig.

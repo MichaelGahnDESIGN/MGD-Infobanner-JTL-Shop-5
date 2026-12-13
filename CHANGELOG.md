@@ -1,5 +1,10 @@
 # Änderungen
 
+## [1.3.4] - 2026-12-13
+
+- Neu: Einstellungen sichern. Im neuen Reiter „Konfiguration“ speicherst du deine Banner in eine Datei und holst sie mit Vorschau wieder zurück. Vor jeder Übernahme wird der alte Stand gemerkt.
+- Baukasten 1.26.1. Dein Shop (das, was Kunden sehen) ändert sich nicht.
+
 ## [1.3.3] - 2026-12-13
 
 - Neuer Baukasten 1.25.0: Wenn der Lizenzserver mal nicht erreichbar ist, bleibt Pro jetzt 7 Tage lang an (vorher 2 Tage). Danach läuft das Plugin mit den Free-Funktionen weiter.

@@ -8,7 +8,7 @@
     <XMLVersion>100</XMLVersion>
     <MinShopVersion>5.8.0</MinShopVersion>
     <CreateDate>2026-12-03</CreateDate>
-    <Version>1.3.3</Version>
+    <Version>1.3.4</Version>
     <Install>
         <FlushTags>CACHING_GROUP_TEMPLATE,CACHING_GROUP_PLUGIN</FlushTags>
         <Adminmenu>
@@ -22,6 +22,9 @@
                 <Name>Updates</Name>
             </Customlink>
             <Customlink sort="4">
+                <Name>Konfiguration</Name>
+            </Customlink>
+            <Customlink sort="5">
                 <Name>Weitere Plugins</Name>
             </Customlink>
         </Adminmenu>

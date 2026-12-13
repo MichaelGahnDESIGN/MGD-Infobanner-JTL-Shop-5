@@ -8,6 +8,7 @@ use Plugin\MGD_Infobanner\Kit\Install\{CurlTransport, Factory, InstallClient, Js
 use Plugin\MGD_Infobanner\Kit\Account\{Account, AccountFiles};
 use Plugin\MGD_Infobanner\Kit\Catalog\{MediaCache, Recommendations};
 use Plugin\MGD_Infobanner\Kit\License\{CurlPost, HttpPost, LicenseClient};
+use Plugin\MGD_Infobanner\Kit\Config\{ConfigService, ConfigTexts};
 
 // Alle Kit-Teile für ein JTL-Plugin an einer Stelle. Baut Setup::forShop(), Tests bauen direkt
 // Zustand im Datenordner (templates_c/<plugin>_update): install.json, state.json (Update-Client), kit-*.json
@@ -15,6 +16,7 @@ final class JtlKit
 {
     public const TAB_DASHBOARD = 'Übersicht';
     public const TAB_PLUGINS = 'Weitere Plugins';
+    public const TAB_CONFIG = 'Konfiguration';
     // Kopfsatz Tab Weitere Plugins (Kit 1.22), Freigabe offen
     public const PLUGINS_INTRO = 'Entdecke weitere Plugins von Michael Gahn DESIGN für deinen Shop.';
     public const PRODUCT_RE = '/^[a-z0-9]+(?:-[a-z0-9]+)*$/D';
@@ -104,6 +106,65 @@ final class JtlKit
             return;
         }
         $GLOBALS['mgd_kit_gate'][$pluginId] = fn (string $entitlement): bool => $this->license()->allows($entitlement);
+    }
+
+    // Konfiguration sichern: baut den Service erst wenn gebraucht, JTL zeichnet alle Reiter in einem Aufruf > 1x merken
+    private ?\Closure $configFactory = null;
+    private int $configPluginId = 0;
+    /** @var array<string,?ConfigPage> je Produkt, pro Request */
+    private static array $configPages = [];
+
+    /** @param \Closure():?ConfigService $factory */
+    public function setConfig(\Closure $factory, int $pluginDbId): void
+    {
+        $this->configFactory = $factory;
+        $this->configPluginId = $pluginDbId;
+    }
+
+    /** null = Plugin hat keine Konfig-Sicherung. Ein abgeschicktes Formular wird dabei genau 1x abgearbeitet */
+    public function config(): ?ConfigPage
+    {
+        if (!array_key_exists($this->product, self::$configPages)) {
+            $page = null;
+            try {
+                $svc = $this->configFactory !== null ? ($this->configFactory)() : null;
+                if ($svc instanceof ConfigService) {
+                    $page = new ConfigPage($svc, $this->guard, $this->version, saved: static fn () => self::flushCache());
+                    $page->handle((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'), $_POST, $_FILES);
+                }
+            } catch (\Throwable) {
+                $page = null;
+            }
+            self::$configPages[$this->product] = $page;
+        }
+
+        return self::$configPages[$this->product];
+    }
+
+    /** Tab "Konfiguration" */
+    public function configPage(int $menuId = 0): string
+    {
+        try {
+            $page = $this->config();
+            $body = $page !== null ? $page->render($this->pluginName, $this->configPluginId, $menuId) : '<p>' . ConfigTexts::NONE . '</p>';
+
+            return Dashboard::frame(self::TAB_CONFIG, ConfigTexts::INTRO, $body);
+        } catch (\Throwable) {
+            return Dashboard::frame(self::TAB_CONFIG, '', '<p>Die Seite konnte gerade nicht geladen werden.</p>');
+        }
+    }
+
+    // Tests
+    public static function forgetConfig(): void
+    {
+        self::$configPages = [];
+    }
+
+    private static function flushCache(): void
+    {
+        if (class_exists('\JTL\Shop') && defined('CACHING_GROUP_PLUGIN') && defined('CACHING_GROUP_TEMPLATE')) {
+            \JTL\Shop::Container()->getCache()->flushTags([constant('CACHING_GROUP_PLUGIN'), constant('CACHING_GROUP_TEMPLATE')]);
+        }
     }
 
     // fälliger Tagescheck, wirft nie

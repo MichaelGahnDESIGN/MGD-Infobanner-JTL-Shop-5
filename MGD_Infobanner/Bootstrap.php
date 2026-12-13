@@ -11,6 +11,7 @@ use JTL\Smarty\JTLSmarty;
 use Plugin\MGD_Infobanner\Kit\Platform\Jtl\JtlKit;
 use Plugin\MGD_Infobanner\Kit\Platform\Jtl\Setup;
 use Plugin\MGD_Infobanner\src\AdminPage;
+use Plugin\MGD_Infobanner\src\BannerConfigStore;
 use Plugin\MGD_Infobanner\src\Frontend;
 use Plugin\MGD_Infobanner\src\Store;
 
@@ -62,18 +63,25 @@ final class Bootstrap extends Bootstrapper
     /** Tabs Übersicht / Updates / Weitere Plugins aus info.xml */
     public function renderAdminMenuTab(string $tabName, int $menuID, JTLSmarty $smarty): string
     {
+        $kit = $this->kit();
+        // Konfig Import zuerst abarbeiten, sonst zeigt der Banner Reiter noch den alten Stand
+        $kit?->config();
         if ($tabName === 'Banner') {
             return (new AdminPage(new Store($this->getDB()), $this->getPlugin()->getPaths()->getBasePath(), $this->getPlugin()->getID()))->render($menuID);
         }
         // Updates Tab = Übersicht, da steckt der Update-Bereich drin
         $tab = $tabName === 'Updates' ? JtlKit::TAB_DASHBOARD : $tabName;
 
-        return Setup::renderTab($this->kit(), $tab) ?? parent::renderAdminMenuTab($tabName, $menuID, $smarty);
+        return Setup::renderTab($kit, $tab, $menuID) ?? parent::renderAdminMenuTab($tabName, $menuID, $smarty);
     }
 
     // Lizenz bleibt AUS bis es Pro gibt
     private function kit(): ?JtlKit
     {
-        return Setup::forShop($this->getPlugin(), ['licenseEnabled' => false]);
+        // Banner liegen in eigener Tabelle > eigener Konfig Speicher
+        return Setup::forShop($this->getPlugin(), ['licenseEnabled' => false,
+            'configStore' => fn (string $snapFile) => new BannerConfigStore(new Store($this->getDB()), $snapFile),
+            'configSanitize' => BannerConfigStore::check(...),
+        ]);
     }
 }

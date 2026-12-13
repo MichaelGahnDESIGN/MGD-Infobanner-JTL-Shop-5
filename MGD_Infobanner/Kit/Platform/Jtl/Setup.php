@@ -6,6 +6,7 @@ namespace Plugin\MGD_Infobanner\Kit\Platform\Jtl;
 
 use Plugin\MGD_Infobanner\Kit\Account\AccountFiles;
 use Plugin\MGD_Infobanner\Kit\Catalog\MediaCache;
+use Plugin\MGD_Infobanner\Kit\Config\ConfigService;
 use Plugin\MGD_Infobanner\Kit\Update\Factory as UpdateFactory;
 
 // Einstieg für JTL-Plugins (docs/plugin-baukasten/jtl.md). Ein Aufruf in Bootstrap oder adminmenu/*.php
@@ -19,6 +20,8 @@ final class Setup
     /**
      * Kit aus dem JTL-Plugin-Objekt. Werte kommen aus Config (Generator), $o überschreibt einzeln:
      * product, name, catalogSlug, repo, pluginId, dataFolder, fallback (list), licenseEnabled (bool), ownPro (bool, eigener Reiter Lizenzen)
+     * Konfiguration: configCatalog (Standard <Plugin>/config/optionen.json), configStore fn(string $snapDatei, OptionCatalog): ConfigStore
+     * (ohne = JTL Plugin-Einstellungen), configSanitize fn(array): ?array
      * @param array<string,mixed> $o
      */
     public static function forShop(object $plugin, array $o = []): ?JtlKit
@@ -49,6 +52,7 @@ final class Setup
                 is_array($o['fallback'] ?? null) ? $o['fallback'] : [], ($o['licenseEnabled'] ?? false) === true,
                 self::updates($base . '/update/root-keys.json', $dir, $product, $name, $version), media: self::media($product), verifyDir: self::verifyDir(),
                 ownPro: ($o['ownPro'] ?? false) === true);
+            self::config($kit, $plugin, $o, $base, $dir, $product);
             // Pro-Add-on darf hier nachfragen (nur mit eingeschalteter Lizenz)
             $kit->publishGate($pluginId);
 
@@ -59,9 +63,9 @@ final class Setup
     }
 
     /** Tab ausgeben (adminmenu/*.php oder Bootstrap::renderAdminMenuTab). null = nicht unser Tab */
-    public static function renderTab(?JtlKit $kit, string $tabName): ?string
+    public static function renderTab(?JtlKit $kit, string $tabName, int $menuId = 0): ?string
     {
-        if ($tabName !== JtlKit::TAB_DASHBOARD && $tabName !== JtlKit::TAB_PLUGINS) {
+        if ($tabName !== JtlKit::TAB_DASHBOARD && $tabName !== JtlKit::TAB_PLUGINS && $tabName !== JtlKit::TAB_CONFIG) {
             return null;
         }
         if ($kit === null) {
@@ -70,6 +74,9 @@ final class Setup
         if ($tabName === JtlKit::TAB_PLUGINS) {
             return $kit->recommendationsPage();
         }
+        if ($tabName === JtlKit::TAB_CONFIG) {
+            return $kit->configPage($menuId);
+        }
         $method = (string) ($_SERVER['REQUEST_METHOD'] ?? 'GET');
         $out = $kit->page($method, $method === 'POST' ? $_POST : [], gmdate('Y-m-d'));
         if ($out['deliver'] !== null) {
@@ -77,6 +84,33 @@ final class Setup
         }
 
         return $out['html'];
+    }
+
+    // Konfiguration nur mit Katalog-Datei, Speicher eigener oder JTL Plugin-Einstellungen
+    private static function config(JtlKit $kit, object $plugin, array $o, string $base, string $dir, string $product): void
+    {
+        $file = is_string($o['configCatalog'] ?? null) ? $o['configCatalog'] : $base . '/config/optionen.json';
+        if (!is_file($file)) {
+            return;
+        }
+        $pluginDbId = method_exists($plugin, 'getID') ? (int) $plugin->getID() : 0;
+        $kit->setConfig(static function () use ($kit, $o, $file, $dir, $product, $pluginDbId): ?ConfigService {
+            $cat = ConfigService::catalogFrom($file, $product);
+            if ($cat === null) {
+                return null;
+            }
+            $snaps = $dir . '/kit-config-snaps.json';
+            if (($o['configStore'] ?? null) instanceof \Closure) {
+                $store = ($o['configStore'])($snaps, $cat);
+            } elseif ($pluginDbId > 0 && class_exists('\JTL\Shop')) {
+                $store = new ConfigStoreJtl(\JTL\Shop::Container()->getDB(), $pluginDbId, $cat, $snaps);
+            } else {
+                return null;
+            }
+            $sanitize = ($o['configSanitize'] ?? null) instanceof \Closure ? $o['configSanitize'] : null;
+
+            return new ConfigService($cat, $store, static fn (string $e): bool => $kit->license()->allows($e), $sanitize);
+        }, $pluginDbId);
     }
 
     // Befund Pilot ai-kennzeichnung: alter Update-Client lag in templates_c/mgd-update-client/<PluginID>
