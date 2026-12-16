@@ -1,5 +1,9 @@
 # Änderungen
 
+## [1.3.5] - 2026-12-16
+
+- Neu: Einmal am Tag wird geprüft, ob die Dateien des Plugins noch dem Original entsprechen. Weicht etwas ab, bekommst du einen Hinweis im Admin und eine E-Mail. Es wird nichts abgeschaltet. Baukasten 1.32.0.
+
 ## [1.3.4] - 2026-12-13
 
 - Neu: Einstellungen sichern. Im neuen Reiter „Konfiguration“ speicherst du deine Banner in eine Datei und holst sie mit Vorschau wieder zurück. Vor jeder Übernahme wird der alte Stand gemerkt.
