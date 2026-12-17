@@ -52,6 +52,7 @@ final class Frontend
             if (isset($parts['bottom_fixed'])) {
                 $body->append($parts['bottom_fixed']);
             }
+            $this->insertShopPositions($doc, $parts);
         } catch (\Throwable $e) {
             // Banner darf nie den Shop kaputt machen
             Shop::Container()->getLogService()->warning('MGD Infobanner: ' . $e->getMessage());
@@ -68,6 +69,7 @@ final class Frontend
             'category' => [\PAGE_ARTIKELLISTE],
             'content' => [\PAGE_EIGENE],
             'account' => [\PAGE_MEINKONTO, \PAGE_LOGIN, \PAGE_REGISTRIERUNG, \PAGE_BESTELLSTATUS, \PAGE_WUNSCHLISTE],
+            'cart' => [\PAGE_WARENKORB],
             'checkout' => [\PAGE_WARENKORB, \PAGE_BESTELLVORGANG, \PAGE_BESTELLABSCHLUSS],
         ];
 
@@ -75,6 +77,24 @@ final class Frontend
             'types' => array_keys(array_filter($map, static fn (array $list): bool => in_array($type, $list, true))),
             'path' => Config::relativePath((string) ($_SERVER['REQUEST_URI'] ?? '/'), (string) parse_url(Shop::getURL(), PHP_URL_PATH)),
         ];
+    }
+
+    /** @param array<string,string> $parts */
+    private function insertShopPositions(object $doc, array $parts): void
+    {
+        // NOVA und daraus abgeleitete Templates: Nur passende Shop-Elemente verwenden.
+        $targets = [
+            'product_before_buy' => [['#buy_form #add-to-cart', '#add-to-cart', '#buy_form'], 'before'],
+            'product_after_buy' => [['#buy_form #add-to-cart', '#add-to-cart', '#buy_form'], 'after'],
+            'cart_before_items' => [['#cart-form', '#cart-content', '#content'], 'before'],
+            'cart_after_items' => [['#cart-form', '#cart-content', '#content'], 'after'],
+        ];
+        foreach (array_intersect_key($targets, $parts) as $position => [$selectors, $method]) {
+            $target = $this->first($doc, '', $selectors);
+            if ($target !== null) {
+                $target->{$method}($parts[$position]);
+            }
+        }
     }
 
     /** @param list<string> $selectors */
