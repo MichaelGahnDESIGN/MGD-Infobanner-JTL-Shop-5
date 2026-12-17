@@ -18,6 +18,10 @@ Du kannst einstellen:
 - Anordnung: mittig, links, Text links und Knopf rechts, oder untereinander
 - ob Besucher das Banner schließen dürfen
 
+## Infotext bei Produkten und im Warenkorb
+
+Aktiviere ein Banner und wähle unter **Position** den Platz vor oder nach dem Kaufbereich auf einer Artikelseite oder oberhalb oder unterhalb des Warenkorbinhalts. Du kannst Text, Gestaltung und Zeitfenster wie bei den übrigen Bannern einstellen. Für beide Seiten legst du zwei Banner an. Die Positionen sind auf die NOVA-Template-Elemente abgestimmt. Bei eigenen Templates muss ein passendes Shop-Element vorhanden sein.
+
 ## Neu in 1.3.4: Banner sichern
 
 1. Öffne im Plugin den Reiter **Konfiguration**.
