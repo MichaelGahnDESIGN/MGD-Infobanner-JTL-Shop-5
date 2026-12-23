@@ -136,3 +136,10 @@ Schließt ein Besucher ein Banner, merkt sich das nur sein eigener Browser. Es w
 ## Änderungen
 
 Alle Änderungen stehen in [CHANGELOG.md](CHANGELOG.md). Mehr zur Update-Seite: [docs/HANDBUCH.md](docs/HANDBUCH.md).
+
+
+## Lizenzvertrag und Dienste (Entwurf)
+
+Dieses Produkt ist proprietär und steht unter dem **MGD-Lizenzvertrag**: https://theme.michael-gahn.de/lizenzvertrag (ab Veröffentlichung). Updates und Support: Konto auf https://theme.michael-gahn.de, Bedingungen unter /nutzungsbedingungen. Die kostenlosen Funktionen laufen auch ohne Konto weiter.
+
+_Entwurf, anwaltlich zu prüfen._

@@ -1,10 +1,22 @@
-# Lizenz
+MGD-Lizenzvertrag (Kurzfassung) – Entwurf, anwaltlich zu prüfen
 
+MGD Infobanner für JTL-Shop 5
 Copyright (c) 2026 Michael Gahn DESIGN. Alle Rechte vorbehalten.
 
-Dieses Plugin (MGD Infobanner für JTL-Shop 5) ist proprietär.
-Du darfst es in deinen eigenen Shops benutzen. Weiterverkaufen oder als eigenes
-Produkt weitergeben ist nicht erlaubt.
+Dieses Produkt ist proprietär. Es gilt der MGD-Lizenzvertrag:
+https://theme.michael-gahn.de/lizenzvertrag  (Version lizenzvertrag-v0-entwurf)
 
-Fremdcode und Plugins, die zusammen mit diesem Plugin verwendet werden,
-behalten ihre eigene Lizenz.
+Kurz gesagt:
+- Du darfst das Produkt kostenlos installieren und nutzen, privat und geschäftlich,
+  in eigenen und in betreuten Kunden-Shops (Anzahl Domains laut Konto).
+- Du darfst es für den Eigengebrauch anpassen. Veränderte Fassungen weitergeben ist nicht erlaubt.
+- Kopieren, Weitergabe, Vermietung und Weiterverkauf sind nicht erlaubt.
+- Hinweise auf Michael Gahn DESIGN, Urheberrechtsvermerke, michael-gahn.de und
+  theme.michael-gahn.de dürfen nicht entfernt oder verändert werden.
+- Updates und Support gibt es über das Konto (Nutzungsbedingungen); die kostenlosen
+  Funktionen laufen auch ohne Konto weiter.
+- Fremdcode und Fremdbibliotheken behalten ihre eigene Lizenz (THIRD-PARTY.md, LICENSE-*.txt).
+- Gesetzliche Rechte (z. B. §§ 69d, 69e UrhG) bleiben unberührt.
+
+Bis zur Veröffentlichung des Lizenzvertrags gilt der bisherige Lizenzhinweis dieses Produkts.
+Keine Rechtsberatung.
