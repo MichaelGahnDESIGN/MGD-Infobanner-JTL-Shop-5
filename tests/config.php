@@ -45,7 +45,7 @@ $svc = new ConfigService($cat, new BannerConfigStore($store, $snap), null, Banne
 
 $store->save(['banners' => [['id' => '7', 'active' => true, 'text' => 'Eins', 'color1' => '#123456'], ['id' => '9', 'text' => 'Zwei', 'show_on' => ['home']]], 'sel_header' => '#kopf']);
 $before = $store->load();
-$file = ConfigFile::toJson($svc->export('jtl5', '1.3.6')['file']);
+$file = ConfigFile::toJson($svc->export('jtl5', '1.3.7')['file']);
 
 // leerer Shop > Import holt beide Banner
 $db->data = null;
