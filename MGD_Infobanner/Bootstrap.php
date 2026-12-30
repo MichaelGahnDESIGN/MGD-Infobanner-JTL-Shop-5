@@ -15,7 +15,7 @@ use Plugin\MGD_Infobanner\src\BannerConfigStore;
 use Plugin\MGD_Infobanner\src\Frontend;
 use Plugin\MGD_Infobanner\src\Store;
 
-// MGD Infobanner für JTL-Shop 5 - Kit unter Kit/ (Updates, Weitere Plugins, Installation melden)
+// MGD Infobanner für JTL-Shop 5 - Kit unter Kit/ (Updates, Weitere Plugins, Automatische Updates)
 final class Bootstrap extends Bootstrapper
 {
     public function installed(): void
